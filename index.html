@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia 3D — Rafael</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #181818;
+    --surface2: #222222;
+    --border: #2a2a2a;
+    --accent: #ff5c00;
+    --accent2: #ffb347;
+    --text: #e8e8e8;
+    --text-muted: #888;
+    --text-dim: #555;
+    --green: #4ade80;
+    --blue: #60a5fa;
+    --purple: #c084fc;
+    --yellow: #fbbf24;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(15,15,15,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  .version-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 81px);
+  }
+
+  /* SIDEBAR */
+  nav {
+    border-right: 1px solid var(--border);
+    padding: 32px 24px;
+    position: sticky;
+    top: 81px;
+    height: calc(100vh - 81px);
+    overflow-y: auto;
+  }
+
+  .nav-section {
+    margin-bottom: 28px;
+  }
+
+  .nav-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  .nav-item.active {
+    color: var(--accent);
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+
+  .nav-item.active .nav-dot {
+    background: var(--accent);
+  }
+
+  /* MAIN */
+  main {
+    padding: 48px 56px;
+    max-width: 820px;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 72px;
+    display: none;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 36px;
+    max-width: 560px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover {
+    border-color: #3a3a3a;
+  }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .card p + p {
+    margin-top: 8px;
+  }
+
+  /* TAG / BADGE */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .tag-green { background: rgba(74,222,128,0.1); color: var(--green); }
+  .tag-blue { background: rgba(96,165,250,0.1); color: var(--blue); }
+  .tag-orange { background: rgba(255,92,0,0.12); color: var(--accent2); }
+  .tag-purple { background: rgba(192,132,252,0.1); color: var(--purple); }
+  .tag-yellow { background: rgba(251,191,36,0.1); color: var(--yellow); }
+
+  /* GRID 2 cols */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  /* FLOW STEPS */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 16px;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 32px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .flow-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+    z-index: 1;
+  }
+
+  .flow-content {
+    padding-bottom: 28px;
+    flex: 1;
+  }
+
+  .flow-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .flow-desc {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* TIP BOX */
+  .tip {
+    background: rgba(255,92,0,0.06);
+    border: 1px solid rgba(255,92,0,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 10px;
+  }
+
+  .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* COMPARISON TABLE */
+  .compare {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .compare-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-row:last-child {
+    border-bottom: none;
+  }
+
+  .compare-row.header {
+    background: var(--surface2);
+  }
+
+  .compare-cell {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-right: 1px solid var(--border);
+  }
+
+  .compare-cell:last-child {
+    border-right: none;
+  }
+
+  .compare-row.header .compare-cell {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .compare-cell .label {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 2px;
+    color: var(--text);
+  }
+
+  .compare-cell .sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* HIGHLIGHT */
+  .highlight {
+    color: var(--accent2);
+    font-weight: 600;
+  }
+
+  strong { color: var(--text); font-weight: 600; }
+
+  /* SCROLL NAV */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* UPDATED INDICATOR */
+  .updated {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">⬡</div>
+    <div>
+      <div class="logo-text">Base 3D — Rafael</div>
+      <div class="logo-sub">Guia em construção · Impressora Bambu Lab</div>
+    </div>
+  </div>
+  <div class="version-badge">v0.1 — início</div>
+</header>
+
+<div class="layout">
+
+  <nav>
+    <div class="nav-section">
+      <div class="nav-label">Conteúdo</div>
+      <button class="nav-item active" onclick="show('produto')">
+        <span class="nav-dot"></span> Produto & Negócio
+      </button>
+      <button class="nav-item" onclick="show('acabamento')">
+        <span class="nav-dot"></span> Acabamentos
+      </button>
+      <button class="nav-item" onclick="show('software')">
+        <span class="nav-dot"></span> Softwares
+      </button>
+      <button class="nav-item" onclick="show('cursos')">
+        <span class="nav-dot"></span> Cursos
+      </button>
+      <button class="nav-item" onclick="show('branding')">
+        <span class="nav-dot"></span> Branding & IA
+      </button>
+      <button class="nav-item" onclick="show('referencias')">
+        <span class="nav-dot"></span> Referências
+      </button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Em breve</div>
+      <button class="nav-item" style="opacity:0.4;cursor:default">
+        <span class="nav-dot"></span> Filamentos
+      </button>
+      <button class="nav-item" style="opacity:0.4;cursor:default">
+        <span class="nav-dot"></span> Custos & Precificação
+      </button>
+      <button class="nav-item" style="opacity:0.4;cursor:default">
+        <span class="nav-dot"></span> Vendas & Canais
+      </button>
+      <button class="nav-item" style="opacity:0.4;cursor:default">
+        <span class="nav-dot"></span> Modelagem 3D
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- PRODUTO & NEGÓCIO -->
+    <div class="section active" id="s-produto">
+      <div class="section-eyebrow">Visão Geral</div>
+      <div class="section-title">Produto & Negócio</div>
+      <div class="section-desc">O que vocês estão construindo, a lógica do produto modular e os dois eixos do negócio.</div>
+
+      <div class="card">
+        <div class="card-title">🧩 O conceito de produto modular</div>
+        <p>A grande sacada do produto modular (como o organizador da <strong>Continuo</strong>) é que cada peça é impressa separadamente e o cliente monta como quiser. Isso permite personalização de cores por peça, já que a Bambu Lab com AMS suporta múltiplos filamentos.</p>
+        <p>O cliente compra um kit e sente que está comprando algo único — não é "um organizador", é <em>o organizador dele</em>.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span class="tag tag-green">Eixo 1</span></div>
+          <div class="card-title">Decoração autoral</div>
+          <p>Objetos com identidade visual forte, estética diferenciada. Foco em Instagram e marketplaces. O cliente compra pelo design, não pelo preço.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="tag tag-blue">Eixo 2</span></div>
+          <div class="card-title">Brindes corporativos</div>
+          <p>Aproveitando a rede da empresa da sua irmã e cunhada. Peças na cor da identidade da empresa. Diferencial enorme frente a brindes genéricos.</p>
+        </div>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span>Para brindes corporativos, você pode imprimir na paleta de cores da empresa cliente — o logo em relevo na base já é um diferencial que justifica preço premium.</span>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-eyebrow">Complexidade de Modelagem</div>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">Um produto como o organizador modular da Continuo tem complexidade baixa a média — acessível para quem está começando.</p>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">→</div>
+          <div class="flow-content">
+            <div class="flow-title">Partes simples <span class="tag tag-green" style="margin-left:6px">iniciante</span></div>
+            <div class="flow-desc">Base/bandeja e potes cilíndricos — geometrias básicas com bordas arredondadas. Qualquer software resolve.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">→</div>
+          <div class="flow-content">
+            <div class="flow-title">Encaixes e tolerâncias <span class="tag tag-orange" style="margin-left:6px">intermediário</span></div>
+            <div class="flow-desc">Fazer os potes assentarem firmes na base sem balançar exige precisão de 0.1–0.2mm. Melhor trabalhar no Fusion 360.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">→</div>
+          <div class="flow-content">
+            <div class="flow-title">Pote oval / formas orgânicas <span class="tag tag-orange" style="margin-left:6px">intermediário</span></div>
+            <div class="flow-desc">Formas não-cilíndricas exigem um pouco mais de domínio do software, mas ainda estão ao alcance de 2–4 semanas de aprendizado.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACABAMENTOS -->
+    <div class="section" id="s-acabamento">
+      <div class="section-eyebrow">Pós-processamento</div>
+      <div class="section-title">Acabamentos</div>
+      <div class="section-desc">Como controlar a textura final da peça — de super rugosa a completamente lisa — e os melhores caminhos para cada objetivo.</div>
+
+      <div class="card">
+        <div class="card-title">🪨 Textura rugosa — feita no fatiador</div>
+        <p>O <strong>Bambu Studio</strong> permite aplicar uma textura de superfície via <em>heightmap</em> (imagem em preto e branco). O fatiador interpreta a imagem e cria relevo camada por camada durante a impressão.</p>
+        <p style="margin-top:10px;"><strong>Branco</strong> = relevo pra fora &nbsp;|&nbsp; <strong>Preto</strong> = afunda. Você pode usar texturas prontas do software ou criar as suas — inclusive colocar o <span class="highlight">logo da marca em relevo</span> na peça, como a Continuo faz na base do organizador.</p>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">🔑</span>
+        <span>A textura granulada/arenosa da Continuo quase certamente foi feita assim: modelo 3D liso + textura aplicada no fatiador. O resultado parece cerâmica ou concreto — e quem compra raramente percebe que é impressão 3D.</span>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-eyebrow">Caminhos para peça lisa</div>
+
+      <div class="compare">
+        <div class="compare-row header">
+          <div class="compare-cell">Método</div>
+          <div class="compare-cell">Como funciona</div>
+          <div class="compare-cell">Preserva cor do filamento?</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell"><div class="label">Camada fina</div><div class="sub">Configuração no fatiador</div></div>
+          <div class="compare-cell" style="font-size:13px;color:var(--text-muted);">Reduz camada para 0.05–0.1mm. Linhas ficam quase invisíveis. Impressão demora mais.</div>
+          <div class="compare-cell"><span class="tag tag-green">✓ Sim</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell"><div class="label">Lixamento úmido</div><div class="sub">Pós-processamento manual</div></div>
+          <div class="compare-cell" style="font-size:13px;color:var(--text-muted);">Lixa fina (800→1200→2000) com água. Termina com polish automotivo para trazer brilho de volta.</div>
+          <div class="compare-cell"><span class="tag tag-yellow">⚠ Parcialmente</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell"><div class="label">XTC-3D</div><div class="sub">Resina epóxi incolor</div></div>
+          <div class="compare-cell" style="font-size:13px;color:var(--text-muted);">Pincelado direto na peça. Preenche as camadas e cura liso e brilhante. 4h de cura. Melhor custo-benefício para escalar.</div>
+          <div class="compare-cell"><span class="tag tag-green">✓ Sim</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell"><div class="label">Primer + lixamento</div><div class="sub">Para peças que serão pintadas</div></div>
+          <div class="compare-cell" style="font-size:13px;color:var(--text-muted);">Primer cinza ou branco, lixa suave, repete. Excelente base para pintura final. Não use se quiser manter a cor do filamento.</div>
+          <div class="compare-cell"><span class="tag tag-purple">✗ Não</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:8px;">
+        <div class="card-title">⚗️ XTC-3D — como usar</div>
+        <p>Dois componentes (A + B), mistura na proporção 2:1. Você tem ~10 minutos de tempo de trabalho antes de começar a endurecer.</p>
+        <p>Use <strong>rolo de espuma pequeno</strong> (evita marcas de pincelada) ou pincel de cerdas macias. Camada fina — a resina é líquida o suficiente para escorrer e preencher os vales por conta própria. Cure em ambiente ventilado com luva.</p>
+        <p><strong>Onde comprar:</strong> Kalatec, 3D Fila, Mercado Livre. ~R$ 150–200 o kit pequeno (rende bastante).</p>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">🏭</span>
+        <span><strong>Fluxo recomendado para escalar:</strong> Impressão 0.1mm → XTC-3D pincelado → cura 4h → pronto. Cor preservada, acabamento premium, sem etapa de pintura.</span>
+      </div>
+    </div>
+
+    <!-- SOFTWARES -->
+    <div class="section" id="s-software">
+      <div class="section-eyebrow">Ferramentas</div>
+      <div class="section-title">Softwares</div>
+      <div class="section-desc">Do modelo 3D até a impressão na Bambu Lab — quais ferramentas usar em cada etapa e por onde começar.</div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span class="tag tag-green">Iniciante</span></div>
+          <div class="card-title" style="margin-top:8px;">Tinkercad</div>
+          <p>Gratuito, roda no browser. Ideal para formas geométricas como o organizador modular. Você chegaria nesse produto com ele. Ótimo ponto de partida.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="tag tag-blue">Próximo passo</span></div>
+          <div class="card-title" style="margin-top:8px;">Fusion 360</div>
+          <p>Gratuito para uso pessoal. O mais recomendado para produtos funcionais com encaixes precisos. Migre para ele quando quiser encaixes e tolerâncias.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="tag tag-orange">Formas orgânicas</span></div>
+          <div class="card-title" style="margin-top:8px;">Blender</div>
+          <p>Gratuito e poderoso. Melhor para formas orgânicas, esculturas, toy art. Curva de aprendizado maior, mas flexibilidade total.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="tag tag-purple">Profissional</span></div>
+          <div class="card-title" style="margin-top:8px;">ZBrush</div>
+          <p>Pago. Top para figuras, personagens e texturas orgânicas. Ideal se quiserem ir para toy art personalizado futuramente.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🖨️ Bambu Studio — o fatiador</div>
+        <p>É o software da própria Bambu Lab que prepara o arquivo para impressão. Você exporta o modelo como <strong>.STL</strong> ou <strong>.3MF</strong> de qualquer software acima e importa no Bambu Studio.</p>
+        <p>É aqui que você configura: altura de camada, velocidade, suportes, cores por região (AMS), e aplica as <strong>texturas de superfície</strong>.</p>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">🗺️</span>
+        <span><strong>Caminho recomendado para vocês:</strong> Começa no Tinkercad para aprender os conceitos → migra para o Fusion 360 quando quiser encaixes e precisão → usa o Bambu Studio para fatiar e controlar textura/cor.</span>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-eyebrow">Atalho enquanto aprendem</div>
+      <div class="card">
+        <div class="card-title">📦 Maker World & Printables</div>
+        <p>Enquanto desenvolvem a habilidade de modelagem, o <strong>Maker World</strong> (da própria Bambu) e o <strong>Printables</strong> têm produtos prontos que você pode imprimir, adaptar e já começar a vender. É o caminho mais rápido para gerar caixa no início.</p>
+      </div>
+    </div>
+
+    <!-- CURSOS -->
+    <div class="section" id="s-cursos">
+      <div class="section-eyebrow">Trilha de aprendizado</div>
+      <div class="section-title">Cursos</div>
+      <div class="section-desc">Mapeamento de cursos por fase do negócio — do primeiro modelo no Tinkercad até toy art no Blender.</div>
+
+      <!-- TRILHA VISUAL -->
+      <div class="card" style="background: var(--surface2); border-color: var(--accent); margin-bottom:32px;">
+        <div class="card-title">🗺️ Ordem recomendada para vocês</div>
+        <div style="display:flex; gap:0; margin-top:14px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:140px; padding:12px 16px; border-right:1px solid var(--border);">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Agora</div>
+            <div style="font-weight:600;color:var(--green);">Tinkercad</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Gratuito · YouTube</div>
+          </div>
+          <div style="flex:1; min-width:140px; padding:12px 16px; border-right:1px solid var(--border);">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Mês 2+</div>
+            <div style="font-weight:600;color:var(--blue);">Fusion 360</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Udemy / Domestika</div>
+          </div>
+          <div style="flex:1; min-width:140px; padding:12px 16px;">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Futuro</div>
+            <div style="font-weight:600;color:var(--accent2);">Blender</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Quando partir pro toy art</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TINKERCAD -->
+      <div class="section-eyebrow">🟢 Tinkercad — começar agora (gratuito)</div>
+
+      <div class="card">
+        <div class="card-title">Tinkercad — Lições internas da plataforma <span class="tag tag-green" style="margin-left:8px;">Gratuito</span></div>
+        <p><strong>Onde:</strong> tinkercad.com → aba "Learn"</p>
+        <p>A própria plataforma tem lições guiadas interativas — você modela direto no browser enquanto aprende. Melhor ponto de partida possível, sem baixar nada, sem gastar nada.</p>
+        <p style="margin-top:8px;"><strong>Ideal para:</strong> potes, bases, organizadores simples, primeiros objetos decorativos.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">YouTube — "Primeiros passos no TinkerCad" <span class="tag tag-green" style="margin-left:8px;">Gratuito</span></div>
+        <p><strong>Onde:</strong> YouTube · Buscar: "Primeiros passos no TinkerCad curso grátis"</p>
+        <p>Curso gratuito em português cobrindo tudo que você precisa para criar os primeiros modelos. Boa opção para ter uma aula estruturada em vídeo além dos tutoriais internos.</p>
+      </div>
+
+      <hr class="divider">
+
+      <!-- FUSION 360 -->
+      <div class="section-eyebrow">🔵 Fusion 360 — o principal para o negócio</div>
+
+      <div class="card">
+        <div class="card-title">YouTube — "Aprenda Fusion 360 em 30 dias" (3D Will CNC) <span class="tag tag-green" style="margin-left:8px;">Gratuito</span></div>
+        <p><strong>Onde:</strong> YouTube · Canal: 3D Will CNC · Edição 2025 com foco em impressão 3D</p>
+        <p>Série completa para iniciantes, em português, com foco direto em impressão 3D. Excelente para quem quer aprender no ritmo próprio sem gastar nada. Um dos melhores conteúdos gratuitos em PT-BR para o assunto.</p>
+        <p style="margin-top:8px;"><strong>Ideal para:</strong> produtos funcionais, encaixes, peças modulares, brindes com precisão.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Udemy — Modelagem e Impressão 3D com Fusion 360 + Cura <span class="tag tag-blue" style="margin-left:8px;">Pago</span></div>
+        <p><strong>Onde:</strong> Udemy · Buscar: "Modelagem e impressão 3D com o Fusion 360"</p>
+        <p>Curso do básico ao avançado focado em criar produtos otimizados para impressão 3D. O instrutor trabalha com manufatura aditiva desde 2019 e usa o Fusion diariamente para desenvolver seus próprios produtos — conteúdo muito prático.</p>
+        <p style="margin-top:8px;"><strong>Ideal para:</strong> quem quer ir fundo em produto físico real, não só teoria.</p>
+        <div class="tip" style="margin-top:12px;margin-bottom:0;">
+          <span class="tip-icon">⚠️</span>
+          <span>O próprio instrutor avisa: o curso é denso e puxado. Requer conhecimento básico prévio de impressão 3D e inglês básico.</span>
+        </div>
+      </div>
+
+      <div class="card" style="border-color: rgba(255,92,0,0.4);">
+        <div class="card-title">⭐ Domestika — Design de Produto: da Modelagem à Impressão 3D <span class="tag tag-blue" style="margin-left:8px;">Pago</span></div>
+        <p><strong>Onde:</strong> domestika.org · Buscar: "Design de produtos modelagem impressão 3D"</p>
+        <p>Curso do designer Agustín Arroyo (Flowalistik), especialista em fabricação digital desde 2013. O projeto final é um produto real modelado no Fusion 360 e preparado para impressão. Avaliações excelentes em múltiplos idiomas.</p>
+        <p style="margin-top:8px;"><strong>Por que esse é o mais recomendado:</strong> é o mais alinhado com o que vocês querem construir — produto decorativo, funcional, com identidade de design. Você sai do curso com um produto real pronto.</p>
+        <p style="margin-top:8px;"><strong>Ideal para:</strong> decoração, organização, produtos com identidade visual forte.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Udemy — Introdução ao Design 3D com Fusion 360 <span class="tag tag-blue" style="margin-left:8px;">Pago</span></div>
+        <p><strong>Onde:</strong> Udemy · Buscar: "Introdução ao Design 3D Fusion 360"</p>
+        <p>Mais voltado para quem quer entender os fundamentos antes de se aprofundar. Aborda também recursos de simulação e animação do Fusion 360. Bom como complemento ou alternativa mais suave ao curso acima.</p>
+        <p style="margin-top:8px;"><strong>Ideal para:</strong> quem quer uma entrada mais tranquila no software antes de ir para os cursos mais densos.</p>
+      </div>
+
+      <hr class="divider">
+
+      <!-- BLENDER -->
+      <div class="section-eyebrow">🟠 Blender — quando chegar na fase de toy art</div>
+
+      <div class="card">
+        <div class="card-title">Udemy — Modelagem com Blender para Impressão 3D <span class="tag tag-blue" style="margin-left:8px;">Pago</span></div>
+        <p><strong>Onde:</strong> Udemy · Buscar: "Modelagem Blender impressão 3D" (curso do Luis Carlos Rayol)</p>
+        <p>Focado especificamente em produzir modelos adequados para impressão 3D usando Blender e softwares gratuitos complementares. Preço acessível, não exige conhecimento prévio.</p>
+        <p style="margin-top:8px;"><strong>Ideal para:</strong> primeiras formas orgânicas, esculturas, peças com curvas.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4ED — Curso Blender (do zero ao portfólio) <span class="tag tag-blue" style="margin-left:8px;">Pago</span></div>
+        <p><strong>Onde:</strong> 4ed.com.br · Buscar: "Curso Blender 3D"</p>
+        <p>Cobre modelagem hard-surface com modificadores e escultura orgânica — dá versatilidade para produto, personagens, props e mobiliário. O aluno termina com um projeto real renderizado, pronto para portfólio.</p>
+        <p style="margin-top:8px;"><strong>Ideal para:</strong> quem quer ir fundo no Blender — toy art, personagens, objetos orgânicos complexos.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">YouTube — Blender 3D Brasil <span class="tag tag-green" style="margin-left:8px;">Gratuito</span></div>
+        <p><strong>Onde:</strong> YouTube · Canal: Blender 3D Brasil · blender3dbrasil.com.br</p>
+        <p>Canal em português com tutoriais gratuitos de modelagem, texturização e animação no Blender, incluindo conteúdo específico para impressão 3D. Bom para explorar antes de investir em um curso pago.</p>
+      </div>
+
+      <hr class="divider">
+
+      <!-- COMBO -->
+      <div class="section-eyebrow">🟣 Opção combo — visão geral de tudo</div>
+
+      <div class="card">
+        <div class="card-title">Udemy — Impressão 3D Completo (Blender + Fusion 360 + Tinkercad) <span class="tag tag-blue" style="margin-left:8px;">Pago</span></div>
+        <p><strong>Onde:</strong> Udemy · Buscar: "Aprenda Impressão 3D Manutenção 2 cursos completos"</p>
+        <p>Cobre os três softwares no mesmo curso, além do mercado de impressão 3D — tendências, aplicações industriais e oportunidades. Bom para ter uma visão panorâmica antes de se especializar em um software específico.</p>
+        <p style="margin-top:8px;"><strong>Ideal para:</strong> quem quer entender o ecossistema todo antes de decidir em qual ferramenta se aprofundar.</p>
+      </div>
+
+    </div>
+
+    <!-- BRANDING & IA -->
+    <div class="section" id="s-branding">
+      <div class="section-eyebrow">Identidade</div>
+      <div class="section-title">Branding & IA</div>
+      <div class="section-desc">As melhores IAs para construir a identidade da marca e o prompt para usar nelas.</div>
+
+      <div class="card">
+        <div class="card-title">📋 Prompt de branding (inglês)</div>
+        <p style="font-family:'Space Mono',monospace;font-size:12px;line-height:1.8;color:var(--text-muted);background:var(--surface2);border-radius:8px;padding:16px;margin-top:12px;border:1px solid var(--border);">
+          We are three partners (two siblings and a sister-in-law) who acquired a multicolor Bambu Lab 3D printer to generate income and build our own brand. The company operates in two main areas: <strong style="color:var(--text);">(1) exclusive home decor</strong> — original decorative objects with distinctive aesthetic, far from conventional; <strong style="color:var(--text);">(2) personalized corporate gifts</strong> — leveraging existing client network. In the future, we want our own product line strong enough to be recognized as a brand, not just a manufacturer. We do NOT want a name locked into "3D printing", "gifts" or "decoration". Positioning references: brands with strong personality, one foot in artisanal and another in technology — between Arezzo, Marimekko and a Brazilian design startup. Deliver: 5 name suggestions with reasoning, slogan + color palette (hex) + 3 brand personality adjectives for the strongest name, logo visual concept as a designer brief, and brand tone of voice with 3 example phrases (social media / B2B / product packaging).
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section-eyebrow">Ferramentas recomendadas</div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <div class="flow-title">Naming & estratégia <span class="tag tag-blue" style="margin-left:6px">ChatGPT / Claude</span></div>
+            <div class="flow-desc">Use o prompt acima nos dois. Compare os resultados — cada um tem um viés diferente de criatividade e raciocínio estratégico.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <div class="flow-title">Logo com tipografia <span class="tag tag-green" style="margin-left:6px">Ideogram</span></div>
+            <div class="flow-desc">Melhor IA do mercado especificamente para logos com tipografia. Pega o conceito escolhido e explora variações visuais.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <div class="flow-title">Mood board & estética <span class="tag tag-purple" style="margin-left:6px">Midjourney</span></div>
+            <div class="flow-desc">Ainda o melhor para estética de marca. Use para gerar mood board, explorar paleta visual e refinar a identidade.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div class="flow-content">
+            <div class="flow-title">Formalização <span class="tag tag-orange" style="margin-left:6px">Canva / Figma</span></div>
+            <div class="flow-desc">Com o conceito visual definido nas etapas anteriores, um designer (ou vocês mesmos) formaliza muito mais rápido.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🚀 Looka</div>
+          <p>Ferramenta focada só em branding. Gera logo + paleta + aplicações semi-automaticamente. Mais "pronto", menos criativo. Bom para validar direções rapidamente.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">🎨 Adobe Firefly</div>
+          <p>Ótimo para visuais mais limpos e editáveis. Vantagem se já usam o ecossistema Adobe (Illustrator, Photoshop).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFERÊNCIAS -->
+    <div class="section" id="s-referencias">
+      <div class="section-eyebrow">Pesquisa de mercado</div>
+      <div class="section-title">Referências</div>
+      <div class="section-desc">Estúdios e marcas com pegada de design autoral — produto bem pensado, identidade forte, foco em decoração, organização e iluminação.</div>
+
+      <!-- COMO USAR -->
+      <div class="card" style="background:var(--surface2); border-color:var(--accent); margin-bottom:36px;">
+        <div class="card-title">🧭 Como usar essas referências</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;">
+          <div style="padding:12px 14px; background:var(--bg); border-radius:8px; border:1px solid var(--border);">
+            <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Produto & linha</div>
+            <div style="font-size:13px;color:var(--text-muted);">Continuo, Honey & Ivy, Decords</div>
+          </div>
+          <div style="padding:12px 14px; background:var(--bg); border-radius:8px; border:1px solid var(--border);">
+            <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Posicionamento & marca</div>
+            <div style="font-size:13px;color:var(--text-muted);">Gantri — modelo de conectar designer + consumidor</div>
+          </div>
+          <div style="padding:12px 14px; background:var(--bg); border-radius:8px; border:1px solid var(--border);">
+            <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Sistema modular</div>
+            <div style="font-size:13px;color:var(--text-muted);">Infinite Containers — lógica de produto escalável</div>
+          </div>
+          <div style="padding:12px 14px; background:var(--bg); border-radius:8px; border:1px solid var(--border);">
+            <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Conteúdo & comunidade</div>
+            <div style="font-size:13px;color:var(--text-muted);">Otal (@OTaldoRhodes) — como construir audiência</div>
+          </div>
+          <div style="padding:12px 14px; background:var(--bg); border-radius:8px; border:1px solid var(--border); grid-column:1/-1;">
+            <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Ambição futura</div>
+            <div style="font-size:13px;color:var(--text-muted);">Nagami — onde o mercado de design + 3D pode chegar</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRASIL -->
+      <div class="section-eyebrow">🇧🇷 Brasil — referências mais próximas</div>
+
+      <div class="card" style="border-color: rgba(255,92,0,0.4);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div class="card-title">⭐ Continuo Studio <span class="tag tag-orange" style="margin-left:8px;">Benchmark direto</span></div>
+          <a href="https://continuostudio.com.br" target="_blank" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);border-radius:100px;">↗ visitar</a>
+        </div>
+        <p>O benchmark mais próximo do que vocês querem fazer. Trabalha com organizadores modulares (linha Cacareco), vasos (Coleção Duna), luminárias e acessórios. Textura que parece cerâmica, paleta de cores vibrante e produto configurável pelo cliente — exatamente a lógica que vocês estão buscando.</p>
+        <p style="margin-top:8px;"><strong>Por que estudar:</strong> produto, precificação, apresentação, identidade visual e como eles comunicam nas redes.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div class="card-title">Otal <span class="tag tag-green" style="margin-left:8px;">Belo Horizonte</span></div>
+          <a href="https://www.instagram.com/otaldorhodes" target="_blank" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);border-radius:100px;">↗ @OTaldoRhodes</a>
+        </div>
+        <p>Criado pelo designer Rhodes Madureira, o Otal nasceu de um perfil de design de interiores com mais de 366 mil seguidores nas redes. A marca combina impressão 3D com acabamento artesanal para criar luminárias, incensários e esculturas decorativas usando materiais biodegradáveis.</p>
+        <p style="margin-top:8px;"><strong>Por que estudar:</strong> é o melhor exemplo brasileiro de como construir audiência e comunidade antes de lançar produto. O caminho do conteúdo → marca → produto é muito replicável.</p>
+        <p style="margin-top:8px;"><strong>Produtos:</strong> luminárias, incensários, esculturas decorativas. Presente na loja Endossa e na Galeria 385 em BH.</p>
+      </div>
+
+      <hr class="divider">
+
+      <!-- EUA -->
+      <div class="section-eyebrow">🇺🇸 Estados Unidos — referências internacionais</div>
+
+      <div class="card" style="border-color: rgba(96,165,250,0.3);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div class="card-title">⭐ Gantri <span class="tag tag-blue" style="margin-left:8px;">San Francisco · Luminárias</span></div>
+          <a href="https://www.gantri.com" target="_blank" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);border-radius:100px;">↗ gantri.com</a>
+        </div>
+        <p>Fundada em 2017, é a referência mundial em luminárias feitas em impressão 3D. Funciona como uma plataforma — designers independentes do mundo todo criam as peças, a Gantri produz e vende. Cada luminária tem a história do designer por trás, criando conexão emocional com o consumidor.</p>
+        <p style="margin-top:8px;"><strong>Por que estudar:</strong> o melhor exemplo de posicionamento premium para produto 3D. Eles transformaram algo que parecia "plástico de impressora" em objeto de desejo. Estética impecável, fotografia de produto, curadoria de designers — tudo para estudar.</p>
+        <p style="margin-top:8px;"><strong>Produtos:</strong> luminárias de mesa, piso e parede em PLA plant-based. Parcerias com estúdios como Ammunition, Muka Design Lab e designers independentes.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div class="card-title">Honey & Ivy <span class="tag tag-green" style="margin-left:8px;">Portland, Oregon</span></div>
+          <a href="https://www.honeyandivy.com" target="_blank" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);border-radius:100px;">↗ honeyandivy.com</a>
+        </div>
+        <p>Estúdio independente que usa impressão 3D sustentável para criar luminárias, decoração e organizadores com personalidade — coloridos, lúdicos, com identidade própria. Polímero plant-based que se decompõe ao final da vida útil.</p>
+        <p style="margin-top:8px;"><strong>Por que estudar:</strong> pegada muito próxima do que vocês querem — produto colorido, funcional, com design fora do óbvio. Boa referência de tom de marca e apresentação de produto para o consumidor final.</p>
+        <p style="margin-top:8px;"><strong>Produtos:</strong> luminárias, organizadores de mesa, decoração. Foco em ambientes de trabalho e home decor.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div class="card-title">Decords <span class="tag tag-blue" style="margin-left:8px;">Decoração 3D</span></div>
+          <a href="https://www.decords.com" target="_blank" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);border-radius:100px;">↗ decords.com</a>
+        </div>
+        <p>Loja focada em decoração 3D com linhas limpas e modernas — prateleiras orgânicas, vasos, esculturas, painéis de parede. Estética minimalista e escandinava. Cada item começa de um modelo digital, facilitando ajustes de tamanho e proporção sob demanda.</p>
+        <p style="margin-top:8px;"><strong>Por que estudar:</strong> bom exemplo de como organizar e apresentar um portfólio de decoração 3D em loja online. Fotografia clean, boa arquitetura de categorias.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div class="card-title">Infinite Containers <span class="tag tag-green" style="margin-left:8px;">Sistema modular</span></div>
+          <a href="https://www.printableobjects.com/infinite-containers" target="_blank" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);border-radius:100px;">↗ printableobjects.com</a>
+        </div>
+        <p>Sistema modular e expansível de containers com mais de 1.000 arquivos STL — organizadores de mesa, acessórios de banheiro, luminárias, vasos e muito mais. Tudo encaixa entre si, em vários tamanhos e configurações.</p>
+        <p style="margin-top:8px;"><strong>Por que estudar:</strong> a lógica de sistema modular deles é a mais desenvolvida que existe. Ótimo para entender como criar uma linha de produtos que se expande e se complementa — que é exatamente o que vocês querem construir.</p>
+      </div>
+
+      <hr class="divider">
+
+      <!-- UK -->
+      <div class="section-eyebrow">🇬🇧 Reino Unido — modelo de negócio</div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div class="card-title">Batch.Works <span class="tag tag-purple" style="margin-left:8px;">Londres · B2B</span></div>
+          <a href="https://www.batch.works" target="_blank" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);border-radius:100px;">↗ batch.works</a>
+        </div>
+        <p>Empresa que usa impressão 3D com materiais reciclados para produzir tudo sob demanda — fones modulares e reparáveis, dispensers, mais de 500 SKUs para grandes marcas. Opera como uma "circular manufacturing company": sem estoque, sem desperdício, tudo produzido quando há pedido.</p>
+        <p style="margin-top:8px;"><strong>Por que estudar:</strong> referência de modelo de negócio para o eixo B2B (brindes corporativos). A lógica de produção sob demanda, materiais sustentáveis e parceria com empresas é muito replicável na escala de vocês.</p>
+      </div>
+
+      <hr class="divider">
+
+      <!-- ESPANHA -->
+      <div class="section-eyebrow">🇪🇸 Espanha — referência de ambição futura</div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div class="card-title">Nagami <span class="tag tag-purple" style="margin-left:8px;">Ávila · High-end</span></div>
+          <a href="https://nagami.design" target="_blank" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);border-radius:100px;">↗ nagami.design</a>
+        </div>
+        <p>O topo do mercado de design + 3D. Usa impressão 3D robótica em grande escala com materiais recicláveis para criar peças únicas em colaboração com designers como Zaha Hadid Architects e Ross Lovegrove. Lançaram na Milan Design Week 2018 e são referência global.</p>
+        <p style="margin-top:8px;"><strong>Por que estudar:</strong> não é uma referência imediata de produto, mas de posicionamento e ambição. Mostra onde o mercado de design + impressão 3D pode chegar — e que tem espaço para players com identidade e visão forte em qualquer escala.</p>
+        <p style="margin-top:8px;"><strong>Produtos:</strong> cadeiras, banquetas e objetos de grande formato. Preços premium, tiragens limitadas, foco em colecionadores e projetos de arquitetura.</p>
+      </div>
+
+      <!-- ILUMINAÇÃO EXTRA -->
+      <hr class="divider">
+      <div class="section-eyebrow">💡 Referência extra — luminárias 3D</div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div class="card-title">Rollo Studio <span class="tag tag-yellow" style="margin-left:8px;">Luminárias contemporâneas</span></div>
+          <a href="https://www.rollostudio.com" target="_blank" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);border-radius:100px;">↗ rollostudio.com</a>
+        </div>
+        <p>Estúdio independente especializado em luminárias contemporâneas feitas com software digital avançado e impressão 3D. Geometrias orgânicas inspiradas em dunas de areia, com acabamento de alta qualidade. Já apresentaram em Paris Design Week e Milan.</p>
+        <p style="margin-top:8px;"><strong>Por que estudar:</strong> se luminárias entrarem forte no portfólio de vocês, esse é o nível de referência estética para buscar. Ver como eles fotografam, descrevem e posicionam cada peça é uma aula.</p>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('s-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
